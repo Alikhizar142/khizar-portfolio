@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Khizar Ali, AI/ML Engineer, Resume</title>
+<meta name="author" content="Khizar Ali">
+<!-- Source of public/khizar-ali-resume.pdf. Run `npm run resume` after editing. -->
+<style>
+@font-face { font-family: Geist; src: url("../node_modules/geist/dist/fonts/geist-sans/Geist-Regular.woff2"); font-weight: 400; }
+@font-face { font-family: Geist; src: url("../node_modules/geist/dist/fonts/geist-sans/Geist-SemiBold.woff2"); font-weight: 600; }
+@page { size: A4; margin: 12mm 15mm 10mm; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font: 400 9.3pt/1.38 Geist, Arial, sans-serif; color: #171717; font-variant-ligatures: none; }
+a { color: inherit; text-decoration: none; }
+h1 { font-size: 25pt; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
+.role { font-size: 11.5pt; margin-top: 1mm; }
+.contact { margin-top: 2.2mm; font-size: 9pt; color: #525252; }
+.contact :last-child { margin-right: 0 !important; }
+.contact a, .contact span { margin-right: 2.8mm; white-space: nowrap; }
+h2 { font-size: 11pt; font-weight: 600; margin-top: 3.8mm; padding-top: 1.9mm; border-top: 0.3mm solid #171717; margin-bottom: 1.2mm; }
+.item { break-inside: avoid; }
+.item + .item { margin-top: 2.1mm; }
+.head { display: flex; justify-content: space-between; gap: 6mm; }
+h3 { font-size: 9.3pt; font-weight: 600; }
+h3 span { font-weight: 400; color: #525252; }
+.date { color: #525252; white-space: nowrap; }
+ul { padding-left: 4mm; }
+li { margin-top: 0.5mm; }
+li::marker { color: #737373; }
+.skills p { margin-top: 0.7mm; }
+b { font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>Khizar Ali</h1>
+<p class="role">AI/ML Engineer and Software Developer</p>
+<p class="contact">
+  <span>Dadyal, AJK, Pakistan</span>
+  <a href="mailto:khizar.ali9175@gmail.com">khizar.ali9175@gmail.com</a>
+  <a href="tel:+923177941300">+92 317 7941300</a>
+  <a href="https://github.com/Alikhizar142">github.com/Alikhizar142</a>
+  <a href="https://www.linkedin.com/in/akrcy/">linkedin.com/in/akrcy</a>
+</p>
+
+<h2>Summary</h2>
+<p>AI graduate who builds computer vision systems and LLM agents, from raw data through to a working application. Experienced in model training and evaluation, agent design, and the backend and interface around them. Looking for a full-time role.</p>
+
+<h2>Experience</h2>
+<div class="item">
+  <div class="head"><h3>AI Engineer <span>| NuSYS Research Lab, FAST-NUCES, Peshawar</span></h3><p class="date">Aug 2025 – Sep 2025</p></div>
+  <ul>
+    <li>Built the computer vision module for a multimodal psychology bot.</li>
+    <li>Integrated OpenCV and Google ML Kit in Flutter for real-time processing.</li>
+    <li>Contributed to the design of the overall AI system.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="head"><h3>Teaching Assistant, Artificial Intelligence <span>| FAST-NUCES, Peshawar</span></h3><p class="date">Jan 2025 – May 2025</p></div>
+  <ul><li>Supported labs and student projects, helped debug models, and prepared and graded assignments.</li></ul>
+</div>
+<div class="item">
+  <div class="head"><h3>AI Intern <span>| Sync Intern’s, Remote</span></h3><p class="date">Sep 2023 – Oct 2023</p></div>
+  <ul><li>Built a VGG19 plant disease classifier with a desktop interface, and a handwritten digit recogniser.</li></ul>
+</div>
+
+<h2>Projects</h2>
+<div class="item">
+  <div class="head"><h3>FetoVision, final year project <span>| Python, TensorFlow, U-Net, OpenCV, Grad-CAM</span></h3><p class="date">2025 – 2026</p></div>
+  <ul>
+    <li>Built a system that estimates head circumference, abdominal circumference and femur length from fetal ultrasound images and video, using U-Net segmentation.</li>
+    <li>Added Grad-CAM heatmaps that show which parts of the scan influenced each prediction.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="head"><h3><a href="https://github.com/Alikhizar142/Cold-chain-logestic">Cold-Chain Operations Copilot</a> <span>| LangGraph, PostgreSQL, FAISS, Streamlit, Docker</span></h3><p class="date">2026</p></div>
+  <ul>
+    <li>Built an LLM agent that answers plain-English questions using text-to-SQL, document search and rule-based risk checks.</li>
+    <li>Restricted generated SQL to single read-only queries on one view, through a role with no other access.</li>
+    <li>Audited the data before modelling, found no usable signal, and used transparent rules instead of a trained model.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="head"><h3><a href="https://github.com/Alikhizar142/askback">askback</a> <span>| Python, MCP, WhatsApp Cloud API, SQLite</span></h3><p class="date">2026</p></div>
+  <ul>
+    <li>Built an open-source MCP server that lets AI agents ask a person for a decision over WhatsApp and continue with the answer.</li>
+    <li>Verified message signatures, routed replies between several agents, and made unanswered questions expire rather than count as approval.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="head"><h3><a href="https://github.com/Alikhizar142/freight-rate-prediction">Freight Rate Prediction</a> <span>| Python, scikit-learn, pandas</span></h3><p class="date">2026</p></div>
+  <ul>
+    <li>Trained a ridge and gradient-boosting blend on 48,000 truckloads. Mean error was $40 per load against $79 for a median-rate baseline, on a two-month holdout of loads with believable rates (98.6%).</li>
+  </ul>
+</div>
+
+<h2>Education</h2>
+<div class="item">
+  <div class="head"><h3>BS Artificial Intelligence <span>| FAST-NUCES, Peshawar</span></h3><p class="date">Aug 2022 – Jun 2026</p></div>
+  <p>GPA 3.5 / 4.0. Dean’s List in Fall 2022, Fall 2023 and Spring 2025.</p>
+</div>
+
+<h2>Skills</h2>
+<div class="skills">
+  <p><b>Languages:</b> Python, C, C++, SQL, JavaScript, TypeScript, Dart</p>
+  <p><b>Machine learning and vision:</b> PyTorch, TensorFlow, Keras, scikit-learn, OpenCV, pandas, NumPy, Spark</p>
+  <p><b>LLM and agents:</b> LangGraph, LangChain, MCP, retrieval, text-to-SQL, FAISS</p>
+  <p><b>Web and data:</b> FastAPI, Flask, Streamlit, React, Flutter, PostgreSQL, MySQL, Docker, Git, Linux</p>
+</div>
+</body>
+</html>
