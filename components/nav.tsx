@@ -1,46 +1,29 @@
 "use client"
 
-import { Menu, Moon, Sun, X } from "lucide-react"
+import { Menu, X } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
 import { navigation, profile } from "@/content/portfolio"
 
-function ThemeToggle() {
-  function toggle() {
-    const root = document.documentElement
-    const dark = root.dataset.theme !== "dark"
-    if (dark) root.dataset.theme = "dark"
-    else delete root.dataset.theme
-    try { localStorage.theme = dark ? "dark" : "light" } catch {}
-  }
-  return (
-    <button type="button" onClick={toggle} aria-label="Switch between light and dark theme" className="flex size-11 items-center justify-center text-soft transition-colors hover:text-ink">
-      <Moon size={18} strokeWidth={1.75} className="dark:hidden" aria-hidden="true" />
-      <Sun size={18} strokeWidth={1.75} className="hidden dark:block" aria-hidden="true" />
-    </button>
-  )
-}
-
+/** The bar takes the colour of whichever section is behind it. Sections set data-bar and data-dark. */
 export function Nav() {
   const pathname = usePathname()
-  const [active, setActive] = useState("")
+  const [bar, setBar] = useState({ color: "#f4eadb", dark: false, id: "" })
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    if (pathname !== "/") return setActive(pathname.startsWith("/work") ? "work" : "")
-    setActive("")
+    const sections = [...document.querySelectorAll<HTMLElement>("[data-bar]")]
+    const behind = new Set<Element>()
     const observer = new IntersectionObserver(
-      (entries) => entries.forEach((e) => {
-        if (e.isIntersecting) setActive(e.target.id)
-        else setActive((a) => (a === e.target.id ? "" : a))
-      }),
-      { rootMargin: "-35% 0px -64% 0px" },
+      (entries) => {
+        entries.forEach((e) => (e.isIntersecting ? behind.add(e.target) : behind.delete(e.target)))
+        const el = sections.findLast((s) => behind.has(s))
+        if (el) setBar({ color: el.dataset.bar!, dark: el.dataset.dark === "true", id: el.dataset.nav ?? el.id })
+      },
+      { rootMargin: "-32px 0px -95% 0px" },
     )
-    navigation.forEach(({ id }) => {
-      const el = document.getElementById(id)
-      if (el) observer.observe(el)
-    })
+    sections.forEach((el) => observer.observe(el))
     return () => observer.disconnect()
   }, [pathname])
 
@@ -52,40 +35,31 @@ export function Nav() {
   }, [open])
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg">
+    <header
+      className="fixed inset-x-0 top-0 z-40 transition-colors duration-300"
+      style={{ backgroundColor: bar.color, color: bar.dark ? "#ffffff" : "#17323a" }}
+    >
       <div className="shell flex h-16 items-center justify-between">
-        <Link href="/" onClick={() => setOpen(false)} className="text-lg font-semibold tracking-tight">
-          {profile.name}.
-        </Link>
-        <div className="flex items-center gap-2 md:gap-5">
-          <nav aria-label="Main" className="hidden md:block">
-            <ul className="flex gap-8 pr-3 text-[0.9375rem]">
-              {navigation.map((n) => (
-                <li key={n.id}>
-                  <Link href={`/#${n.id}`} aria-current={active === n.id ? "true" : undefined} className="link text-soft hover:text-ink aria-[current=true]:text-ink">
-                    {n.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <ThemeToggle />
-          <a href={profile.resume} className="hidden rounded-sm border border-line px-4 py-1.5 text-[0.9375rem] transition-colors hover:border-ink md:block">
-            Resume
-          </a>
-          <button type="button" className="-mr-3 flex size-11 items-center justify-center md:hidden" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>
-            {open ? <X size={22} strokeWidth={1.75} /> : <Menu size={22} strokeWidth={1.75} />}
-          </button>
-        </div>
+        <Link href="/" onClick={() => setOpen(false)} className="text-lg font-extrabold tracking-tight">{profile.name}</Link>
+        <nav aria-label="Main" className="hidden lg:block">
+          <ul className="flex items-center gap-8 font-semibold">
+            {navigation.map((n) => (
+              <li key={n.id}>
+                <Link href={`/#${n.id}`} aria-current={bar.id === n.id ? "true" : undefined} className="decoration-2 underline-offset-8 hover:underline aria-[current=true]:underline">{n.label}</Link>
+              </li>
+            ))}
+            <li><a href={profile.resume} className="border-2 border-current px-4 py-1.5">Resume</a></li>
+          </ul>
+        </nav>
+        <button type="button" className="-mr-3 flex size-12 items-center justify-center lg:hidden" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>
+          {open ? <X size={26} strokeWidth={2.25} /> : <Menu size={26} strokeWidth={2.25} />}
+        </button>
       </div>
-      <nav id="mobile-menu" aria-label="Mobile" hidden={!open} className="absolute inset-x-0 top-full h-[calc(100dvh-4rem)] bg-bg md:hidden">
-        <ul className="shell pt-6">
-          {navigation.map((n) => (
-            <li key={n.id} className="border-b border-line">
-              <Link href={`/#${n.id}`} onClick={() => setOpen(false)} className="block py-4 text-3xl font-medium tracking-tight">{n.label}</Link>
-            </li>
+      <nav id="mobile-menu" aria-label="Mobile" hidden={!open} className="absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-auto lg:hidden" style={{ backgroundColor: bar.color }}>
+        <ul className="shell pt-4">
+          {[...navigation.map((n) => ({ label: n.label, href: `/#${n.id}` })), { label: "Resume", href: profile.resume }].map((n) => (
+            <li key={n.label}><Link href={n.href} onClick={() => setOpen(false)} className="display block py-3 text-5xl">{n.label}</Link></li>
           ))}
-          <li><a href={profile.resume} className="block py-5 text-soft">Resume (PDF)</a></li>
         </ul>
       </nav>
     </header>

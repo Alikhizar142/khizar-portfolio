@@ -1,90 +1,59 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-
 @theme inline {
-  --color-bg: var(--bg);
-  --color-ink: var(--ink);
-  --color-soft: var(--soft);
-  --color-line: var(--line);
-  --color-surface: var(--surface);
-  --color-accent: var(--accent);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: #17323a;
+  --color-night: #17323a;
+  --color-mist: #f8f1e5;
+  --color-signal: #17706b;
+  --color-sand: #f4eadb;
+  --color-turquoise: #3dbfb2;
+  --color-aqua: #cdeae4;
+  --color-coral: #f08a5d;
+  --font-sans: var(--font-archivo);
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-:root {
-  color-scheme: light;
-  --bg: #fafaf9;
-  --ink: #171717;
-  --soft: #737373;
-  --line: #e5e5e5;
-  --surface: #f5f5f5;
-  --accent: #2563eb;
-}
-
-[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #121212;
-  --ink: #ededec;
-  --soft: #a0a09e;
-  --line: #2b2b2a;
-  --surface: #1b1b1a;
-  --accent: #7da5f8;
-}
-
 @layer base {
-  html { scroll-padding-top: 6rem; }
-  body { background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
-  ::selection { background: var(--ink); color: var(--bg); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  body { background: #ffffff; color: var(--color-ink); -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--color-ink); color: #ffffff; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
   h1, h2, h3 { text-wrap: balance; }
   button { cursor: pointer; }
 }
 
 @utility shell {
   width: 100%;
-  max-width: 84rem;
+  max-width: 90rem;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 3rem);
+  padding-inline: clamp(1.25rem, 4.5vw, 4rem);
 }
 
 @utility display {
-  font-weight: 500;
+  font-weight: 800;
+  font-stretch: 112%;
   letter-spacing: -0.045em;
-  line-height: 0.98;
+  line-height: 0.92;
 }
 
-@utility label {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  color: var(--soft);
-}
-
-/* Underline that draws in from the left, and stays drawn when the link is current. */
 @utility link {
-  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
-  padding-bottom: 2px;
-  transition: background-size 0.35s var(--ease-out), color 0.2s;
-  &:hover, &[aria-current="true"] { background-size: 100% 1px; }
-}
-@utility link-on {
-  background-size: 100% 1px;
-  &:hover { color: var(--accent); }
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  transition: text-underline-offset 0.2s var(--ease-out);
+  &:hover { text-underline-offset: 8px; }
 }
 
-/* Page load and page change. Movement only, so text is visible from the first paint. */
+/* Draws an SVG outline whose pathLength is 1. */
+.draw { stroke-dasharray: 1; animation: draw 0.9s var(--ease-out) both; }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+.pop { animation: pop 0.35s var(--ease-out) both; }
+@keyframes pop { from { transform: translateY(10px); opacity: 0; } }
+
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .line { display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; }
-  .line > span { display: block; animation: rise 0.8s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 80ms); }
   .page { animation: page 0.45s var(--ease-out) both; }
 }
-.line > span { display: block; }
-@keyframes rise { from { transform: translateY(70%); } }
-@keyframes page { from { transform: translateY(10px); opacity: 0.4; } }
+@keyframes page { from { opacity: 0.4; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }

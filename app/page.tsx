@@ -1,18 +1,21 @@
-import { About } from "@/components/about"
 import { Contact } from "@/components/contact"
+import { Education } from "@/components/education"
 import { Experience } from "@/components/experience"
-import { Expertise } from "@/components/expertise"
 import { Hero } from "@/components/hero"
-import { Work } from "@/components/work"
+import { MoreProjects, Projects } from "@/components/projects"
+import { Skills } from "@/components/skills"
+import { YourTurn } from "@/components/your-turn"
 
 export default function Home() {
   return (
     <main id="main">
       <Hero />
-      <Work />
-      <About />
-      <Expertise />
+      <Projects />
+      <MoreProjects />
       <Experience />
+      <YourTurn />
+      <Skills />
+      <Education />
       <Contact />
     </main>
   )

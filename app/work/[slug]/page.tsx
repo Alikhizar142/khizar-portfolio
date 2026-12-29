@@ -1,8 +1,7 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ProjectLinks } from "@/components/project-links"
-import { ProjectVisual } from "@/components/project-visual"
 import { projects } from "@/content/portfolio"
 
 type Props = { params: Promise<{ slug: string }> }
@@ -26,43 +25,43 @@ export default async function CaseStudy({ params }: Props) {
   const next = projects[(index + 1) % projects.length]
 
   return (
-    <main id="main" className="pb-24 pt-14 md:pt-20">
-      <article className="shell">
-        <p className="label">{project.field}, {project.year}</p>
-        <h1 className="display mt-4 text-[clamp(2.75rem,8vw,7rem)]">{project.title}</h1>
-        <div className="mt-8 grid gap-x-10 gap-y-6 lg:grid-cols-12">
-          <p className="text-xl leading-snug md:text-2xl lg:col-span-7">{project.summary}</p>
-          <div className="lg:col-span-4 lg:col-start-9">
-            <p className="label">{project.stack.join(", ")}</p>
-            <div className="mt-4"><ProjectLinks project={project} caseStudy={false} /></div>
+    <main id="main">
+      <article>
+        <header data-bar={project.color} data-dark={project.dark} data-nav="projects" className={`pb-20 pt-32 md:pb-28 md:pt-44 ${project.dark ? "text-white" : ""}`} style={{ backgroundColor: project.color }}>
+          <div className="shell">
+            <p className="font-semibold">{project.field}, {project.year}</p>
+            <h1 className="display mt-4 text-[clamp(2.9rem,10vw,9.5rem)]">{project.title}</h1>
+            <p className="mt-8 max-w-3xl text-2xl font-bold leading-[1.2] tracking-tight md:text-3xl">{project.summary}</p>
+            <p className="mt-6 font-semibold">{project.stack.join(", ")}</p>
+            {project.github && <p className="mt-6 text-lg font-bold"><a href={project.github} className="link">Code on GitHub</a></p>}
+          </div>
+        </header>
+        <div data-bar="#ffffff" data-nav="projects" className="bg-white py-20 md:py-28">
+          <div className="shell">
+            {project.image && (
+              <Image src={project.image.src} alt={project.image.alt} width={project.image.width} height={project.image.height} sizes="(max-width: 1440px) 100vw, 1310px" priority className="mb-20 h-auto w-full border-2 border-ink md:mb-28" />
+            )}
+            <Part title="The problem"><p>{project.problem}</p></Part>
+            <Part title="What I built"><ul className="space-y-5">{project.approach.map((a) => <li key={a}>{a}</li>)}</ul></Part>
+            <Part title="The result"><p>{project.result}</p></Part>
           </div>
         </div>
-        <div className="group mt-12 overflow-hidden border border-line md:mt-16">
-          <ProjectVisual project={project} sizes="(max-width: 1344px) 100vw, 1250px" priority />
-        </div>
-        <div className="mt-16 md:mt-24">
-          <Part title="The problem"><p>{project.problem}</p></Part>
-          <Part title="What I built">
-            <ul className="space-y-4">{project.approach.map((a) => <li key={a}>{a}</li>)}</ul>
-          </Part>
-          <Part title="The result"><p>{project.result}</p></Part>
-        </div>
       </article>
-      <nav aria-label="Next project" className="shell mt-16 md:mt-24">
-        <div className="border-t border-line pt-8">
-          <p className="text-soft">Next project</p>
-          <Link href={`/work/${next.slug}`} className="link display mt-2 inline-block text-4xl leading-tight md:text-6xl">{next.title}</Link>
-        </div>
-      </nav>
+      <Link href={`/work/${next.slug}`} data-bar={next.color} data-dark={next.dark} data-nav="projects" className={`group block py-20 md:py-28 ${next.dark ? "text-white" : ""}`} style={{ backgroundColor: next.color }}>
+        <span className="shell block">
+          <span className="block text-lg font-semibold">Next project</span>
+          <span className="display mt-3 block text-[clamp(2.6rem,8vw,7rem)] decoration-[0.06em] underline-offset-[0.12em] group-hover:underline">{next.title}</span>
+        </span>
+      </Link>
     </main>
   )
 }
 
 function Part({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="grid gap-x-10 gap-y-3 border-t border-line py-10 lg:grid-cols-12">
-      <h2 className="text-2xl font-medium tracking-tight lg:col-span-4">{title}</h2>
-      <div className="max-w-2xl text-lg lg:col-span-8">{children}</div>
+    <section className="grid gap-x-16 gap-y-4 border-t-2 border-ink py-10 md:py-14 lg:grid-cols-12">
+      <h2 className="text-3xl font-extrabold tracking-[-0.03em] md:text-4xl lg:col-span-5">{title}</h2>
+      <div className="max-w-2xl text-xl leading-relaxed lg:col-span-7">{children}</div>
     </section>
   )
 }

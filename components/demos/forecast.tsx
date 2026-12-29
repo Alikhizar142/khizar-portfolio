@@ -1,0 +1,44 @@
+"use client"
+
+import { useState } from "react"
+import { forecast } from "@/content/portfolio"
+
+const LOW = 815
+const HIGH = 880
+const last = forecast.length - 1
+const x = (day: number) => (day / last) * 100
+const y = (rate: number) => ((HIGH - rate) / (HIGH - LOW)) * 100
+const path = forecast.map((rate, day) => `${day ? "L" : "M"}${x(day).toFixed(2)} ${y(rate).toFixed(2)}`).join("")
+
+/** Predicted price for one load across December, straight from the model's output. */
+export function ForecastDemo() {
+  const [day, setDay] = useState(last)
+  function move(e: React.PointerEvent<HTMLDivElement>) {
+    const box = e.currentTarget.getBoundingClientRect()
+    setDay(Math.min(last, Math.max(0, Math.round(((e.clientX - box.left) / box.width) * last))))
+  }
+  return (
+    <div>
+      <p className="text-lg font-semibold">Lexington to Fort Wayne, {day + 1} December 2025</p>
+      <p className="display mt-2 text-[clamp(5rem,14vw,11rem)] tabular-nums">${forecast[day].toFixed(0)}</p>
+      <div role="img" aria-label="Line chart. The predicted rate rises from $821 on 1 December to $872 on 31 December 2025, with a dip each weekend." className="mb-10 mt-8 pl-12 pr-2">
+        <div className="relative h-52 cursor-crosshair touch-pan-y sm:h-64" onPointerMove={move} onPointerLeave={() => setDay(last)}>
+          {[820, 840, 860, 880].map((rate) => (
+            <div key={rate} className="absolute inset-x-0 border-t border-ink/20" style={{ top: `${y(rate)}%` }}>
+              <span className="absolute -left-12 -top-2.5 text-sm font-semibold leading-5">${rate}</span>
+            </div>
+          ))}
+          {[0, 10, 20, 30].map((d) => (
+            <span key={d} className={`absolute top-full mt-2 whitespace-nowrap text-sm font-semibold ${d === 0 ? "" : d === last ? "-translate-x-full" : "-translate-x-1/2"}`} style={{ left: `${x(d)}%` }}>{d + 1} Dec</span>
+          ))}
+          <div className="absolute inset-y-0 border-l-2 border-ink" style={{ left: `calc(${x(day)}% - 1px)` }} />
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible" aria-hidden="true">
+            <path d={path} fill="none" stroke="#17706b" strokeWidth="5" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+          </svg>
+          <div className="absolute size-5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink" style={{ left: `${x(day)}%`, top: `${y(forecast[day])}%` }} />
+        </div>
+      </div>
+      <p>One 360-mile load, priced for every day of the month by the trained model.</p>
+    </div>
+  )
+}

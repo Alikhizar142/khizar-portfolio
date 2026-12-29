@@ -9,14 +9,16 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/akrcy/",
   resume: "/khizar-ali-resume.pdf",
   availability: "Available for full-time roles",
+  tagline: "I build AI that can see, and agents that know when to ask.",
   description:
     "AI/ML Engineer and Software Developer focused on building intelligent systems, computer vision applications, and modern web experiences.",
 }
 
 export const navigation = [
-  { label: "Work", id: "work" },
-  { label: "About", id: "about" },
+  { label: "Projects", id: "projects" },
   { label: "Experience", id: "experience" },
+  { label: "Skills", id: "skills" },
+  { label: "Education", id: "education" },
   { label: "Contact", id: "contact" },
 ]
 
@@ -33,12 +35,15 @@ export type Project = {
   github?: string
   demo?: string
   image?: { src: string; width: number; height: number; alt: string }
-  figure?: "conversation" | "forecast"
+  color: string // section background
+  dark?: boolean // light text on that background
 }
 
 export const projects: Project[] = [
   {
     slug: "fetovision",
+    color: "#17323a",
+    dark: true,
     title: "FetoVision",
     field: "Medical imaging",
     year: "2025–26",
@@ -63,6 +68,7 @@ export const projects: Project[] = [
   },
   {
     slug: "cold-chain-copilot",
+    color: "#f8f1e5",
     title: "Cold-Chain Copilot",
     field: "Agentic AI",
     year: "2026",
@@ -88,6 +94,8 @@ export const projects: Project[] = [
   },
   {
     slug: "askback",
+    color: "#17706b",
+    dark: true,
     title: "askback",
     field: "Intelligent automation",
     year: "2026",
@@ -102,10 +110,10 @@ export const projects: Project[] = [
     result: "I use it myself. It asked me for decisions over WhatsApp while this website was being built.",
     stack: ["Python", "MCP", "WhatsApp Cloud API", "SQLite"],
     github: "https://github.com/Alikhizar142/askback",
-    figure: "conversation",
   },
   {
     slug: "freight-rate-prediction",
+    color: "#ffffff",
     title: "Freight Rate Prediction",
     field: "Machine learning",
     year: "2026",
@@ -121,7 +129,6 @@ export const projects: Project[] = [
       "On a two-month holdout, the mean error was $40 per load against $79 for a median-rate baseline, on the 98.6% of loads with believable rates.",
     stack: ["Python", "scikit-learn", "pandas"],
     github: "https://github.com/Alikhizar142/freight-rate-prediction",
-    figure: "forecast",
   },
 ]
 
@@ -141,27 +148,29 @@ export const moreProjects = [
   { title: "School Management System", note: "Full-stack app in PHP and MySQL", year: "2024", href: "https://github.com/Alikhizar142/School-Management-System-SMS" },
 ]
 
-export const about = {
-  lead: "I like the part of AI where a model has to become something people can rely on.",
-  body: [
-    "I studied artificial intelligence at FAST-NUCES and graduated in 2026. Most of my work sits between computer vision and LLM agents, and I build the interface and backend around it too.",
-    "I start with the data. Sometimes that leads to a neural network. Sometimes it shows that a few clear rules will do the job better, and I’m happy to ship those instead.",
-  ],
-  facts: [
-    { label: "Based in", value: "Dadyal, AJK, Pakistan" },
-    { label: "Available for", value: "Full-time roles" },
-    { label: "Interested in", value: "Medical imaging, agents that ask before acting, honest evaluation" },
-  ],
-}
-
-export const expertise = [
-  { icon: "brain", title: "Artificial Intelligence & Machine Learning", items: ["Python", "scikit-learn", "pandas", "NumPy", "Spark"] },
-  { icon: "scan", title: "Computer Vision & Deep Learning", items: ["PyTorch", "TensorFlow", "Keras", "OpenCV", "U-Net", "Grad-CAM"] },
-  { icon: "workflow", title: "Generative AI & AI Agents", items: ["LangGraph", "LangChain", "MCP", "FAISS", "Text-to-SQL"] },
-  { icon: "layout", title: "Frontend Development", items: ["React", "TypeScript", "JavaScript", "Tailwind CSS", "Flutter"] },
-  { icon: "server", title: "Backend Development", items: ["FastAPI", "Flask", "Streamlit", "PHP"] },
-  { icon: "database", title: "Databases & Developer Tools", items: ["PostgreSQL", "MySQL", "SQLite", "Docker", "Git", "Linux"] },
-] as const
+// Each skill lists where it was used, so the skills section can show proof.
+export const skills: { name: string; usedIn: string[] }[] = [
+  { name: "Python", usedIn: ["FetoVision", "Cold-Chain Copilot", "askback", "Freight Rate Prediction"] },
+  { name: "PyTorch", usedIn: ["Visual Defect Detection"] },
+  { name: "TensorFlow", usedIn: ["FetoVision", "Pneumonia Detection"] },
+  { name: "OpenCV", usedIn: ["FetoVision", "Facial Emotion Detection", "NuSYS Research Lab"] },
+  { name: "scikit-learn", usedIn: ["Freight Rate Prediction"] },
+  { name: "pandas", usedIn: ["Freight Rate Prediction", "Cold-Chain Copilot"] },
+  { name: "LangGraph", usedIn: ["Cold-Chain Copilot"] },
+  { name: "LangChain", usedIn: ["Cold-Chain Copilot"] },
+  { name: "MCP", usedIn: ["askback"] },
+  { name: "FAISS", usedIn: ["Cold-Chain Copilot"] },
+  { name: "FastAPI", usedIn: ["Visual Defect Detection"] },
+  { name: "Flask", usedIn: ["Pneumonia Detection"] },
+  { name: "Streamlit", usedIn: ["Cold-Chain Copilot", "Pneumonia Detection"] },
+  { name: "PostgreSQL", usedIn: ["Cold-Chain Copilot"] },
+  { name: "MySQL", usedIn: ["School Management System"] },
+  { name: "SQLite", usedIn: ["askback"] },
+  { name: "Docker", usedIn: ["Cold-Chain Copilot", "Visual Defect Detection"] },
+  { name: "React", usedIn: ["FetoVision", "this website"] },
+  { name: "TypeScript", usedIn: ["this website"] },
+  { name: "Flutter", usedIn: ["NuSYS Research Lab"] },
+]
 
 export type Entry = {
   title: string
@@ -169,7 +178,8 @@ export type Entry = {
   place: string
   period: string
   text: string
-  honours?: { term: string; award: string }[]
+  medals?: string[]
+  deansList?: string
   source?: { label: string; href: string }
 }
 
@@ -203,12 +213,9 @@ export const education: Entry[] = [
     org: "FAST-NUCES",
     place: "Peshawar",
     period: "2022 – 2026",
-    text: "GPA 3.5 / 4.0, and on the Dean’s List three times.",
-    honours: [
-      { term: "First year", award: "Fall 2022" },
-      { term: "Second year", award: "Fall 2023" },
-      { term: "Fourth year", award: "Spring 2025" },
-    ],
-    source: { label: "See the university’s list", href: "https://www.nu.edu.pk/Campus/Peshawar/DeanLists" },
+    text: "GPA 3.51 / 4.0. 3rd position in the overall degree, with five bronze medals.",
+    medals: ["Spring 2023", "Fall 2023", "Fall 2024", "Spring 2025", "Fall 2025"],
+    deansList: "Fall 2022, Fall 2023, Spring 2025, Fall 2025 and Spring 2026",
+    source: { label: "University list, up to Spring 2025", href: "https://www.nu.edu.pk/Campus/Peshawar/DeanLists" },
   },
 ]

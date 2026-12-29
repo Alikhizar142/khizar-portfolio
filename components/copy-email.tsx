@@ -18,7 +18,7 @@ export function CopyEmail() {
   }
 
   return (
-    <button type="button" onClick={copy} className="inline-flex items-center gap-2 rounded-sm border border-line px-4 py-2.5 font-medium transition-colors hover:border-ink">
+    <button type="button" onClick={copy} className="inline-flex items-center gap-2 border-2 border-ink px-5 py-3 font-semibold transition-colors hover:bg-ink hover:text-white">
       {state === "copied" ? <Check size={17} aria-hidden="true" /> : <Copy size={17} aria-hidden="true" />}
       <span aria-live="polite">{state === "copied" ? "Copied" : state === "failed" ? "Couldn’t copy" : "Copy email"}</span>
     </button>

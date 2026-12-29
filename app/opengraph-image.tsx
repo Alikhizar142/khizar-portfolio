@@ -15,13 +15,13 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 80,
-          background: "#fafaf9",
-          color: "#171717",
+          background: "#f4eadb",
+          color: "#17323a",
         }}
       >
         <div style={{ fontSize: 36 }}>Khizar Ali, AI/ML Engineer</div>
-        <div style={{ fontSize: 112, lineHeight: 1.12, letterSpacing: -5 }}>
-          I build intelligent software.
+        <div style={{ fontSize: 88, lineHeight: 1.12, letterSpacing: -5 }}>
+          I build AI that can see, and agents that know when to ask.
         </div>
       </div>
     ),
